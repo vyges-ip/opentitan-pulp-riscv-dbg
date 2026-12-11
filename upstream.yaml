@@ -1,0 +1,27 @@
+schema_version: "vyges-upstream-v1"
+upstream:
+  # OpenTitan vendors the PULP RISC-V debug module (riscv-dbg at 2bc55e1e plus its own patches,
+  # hw/vendor/patches/pulp_riscv_dbg) under hw/vendor/pulp_riscv_dbg; its core file sits beside
+  # that directory (hw/vendor/pulp_riscv_dbg.core), so this mirror is of hw/vendor holding only
+  # pulp_riscv_dbg/, and keeps upstream paths below it.
+  type: "monorepo"
+  source: https://github.com/lowRISC/opentitan
+  path: hw/vendor
+  commit: 94d452a8788c12872b391dbad29c6ee7a1dd631b
+  extracted_at: "2026-12-11T22:17:43Z"
+import:
+  rtl:
+    - path: "pulp_riscv_dbg/src"
+      map_to: "pulp_riscv_dbg/src"
+    - path: "pulp_riscv_dbg/debug_rom"
+      map_to: "pulp_riscv_dbg/debug_rom"
+  license:
+    - path: "pulp_riscv_dbg/LICENSE"
+    - path: "pulp_riscv_dbg/LICENSE.SiFive"
+    - path: "pulp_riscv_dbg/LICENSE.SCISemi"
+  readme:
+    - path: "pulp_riscv_dbg/README.md"
+license:
+  spdx: SHL-0.51
+  file: pulp_riscv_dbg/LICENSE
+metadata_locked: true
